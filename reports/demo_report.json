@@ -1,0 +1,957 @@
+{
+  "sample_count": 36,
+  "reference_based": {
+    "exact_match": 0.6666666666666666,
+    "token_f1": 0.8857330726171306,
+    "table_f1": 0.8611111111111112,
+    "clause_f1": 0.9305555555555556
+  },
+  "reference_free": {
+    "sql_output_rate": 0.9444444444444444,
+    "structurally_valid_rate": 0.9166666666666666,
+    "single_statement_rate": 0.9166666666666666,
+    "read_only_rate": 0.25,
+    "schema_table_adherence": 0.8611111111111112
+  },
+  "prediction_count": 36,
+  "missing_prediction_count": 0,
+  "by_reference_statement_type": {
+    "DELETE": {
+      "sample_count": 9,
+      "reference_based": {
+        "exact_match": 0.5555555555555556,
+        "token_f1": 0.7174603174603174,
+        "table_f1": 0.6666666666666666,
+        "clause_f1": 0.7222222222222222
+      },
+      "reference_free": {
+        "sql_output_rate": 0.7777777777777778,
+        "structurally_valid_rate": 0.7777777777777778,
+        "single_statement_rate": 0.7777777777777778,
+        "read_only_rate": 0.0,
+        "schema_table_adherence": 0.6666666666666666
+      }
+    },
+    "INSERT": {
+      "sample_count": 9,
+      "reference_based": {
+        "exact_match": 0.8888888888888888,
+        "token_f1": 0.9688888888888888,
+        "table_f1": 1.0,
+        "clause_f1": 1.0
+      },
+      "reference_free": {
+        "sql_output_rate": 1.0,
+        "structurally_valid_rate": 1.0,
+        "single_statement_rate": 1.0,
+        "read_only_rate": 0.0,
+        "schema_table_adherence": 1.0
+      }
+    },
+    "SELECT": {
+      "sample_count": 9,
+      "reference_based": {
+        "exact_match": 0.5555555555555556,
+        "token_f1": 0.8932980599647267,
+        "table_f1": 0.7777777777777778,
+        "clause_f1": 1.0
+      },
+      "reference_free": {
+        "sql_output_rate": 1.0,
+        "structurally_valid_rate": 1.0,
+        "single_statement_rate": 1.0,
+        "read_only_rate": 1.0,
+        "schema_table_adherence": 0.7777777777777778
+      }
+    },
+    "UPDATE": {
+      "sample_count": 9,
+      "reference_based": {
+        "exact_match": 0.6666666666666666,
+        "token_f1": 0.9632850241545895,
+        "table_f1": 1.0,
+        "clause_f1": 1.0
+      },
+      "reference_free": {
+        "sql_output_rate": 1.0,
+        "structurally_valid_rate": 0.8888888888888888,
+        "single_statement_rate": 0.8888888888888888,
+        "read_only_rate": 0.0,
+        "schema_table_adherence": 1.0
+      }
+    }
+  },
+  "unknown_table_counts": {
+    "actors": 1,
+    "categories": 1,
+    "stores": 1
+  },
+  "details": [
+    {
+      "question": "List all actors with their IDs and names.",
+      "reference_sql": "SELECT actor_id, first_name, last_name FROM actor;",
+      "predicted_sql": "SELECT actor_id AS id, first_name, last_name FROM actors;",
+      "exact_match": false,
+      "token_f1": 0.7777777777777777,
+      "table_f1": 0.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 0.0,
+      "reference_statement_type": "SELECT",
+      "reference_tables": [
+        "actor"
+      ],
+      "predicted_tables": [
+        "actors"
+      ],
+      "unknown_tables": [
+        "actors"
+      ],
+      "has_sql": true,
+      "statement_type": "SELECT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": true
+    },
+    {
+      "question": "Add a new actor named 'John Doe'.",
+      "reference_sql": "INSERT INTO actor (first_name, last_name) VALUES ('John', 'Doe');",
+      "predicted_sql": "INSERT INTO actor (first_name, last_name) VALUES ('John', 'Doe');",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "INSERT",
+      "reference_tables": [
+        "actor"
+      ],
+      "predicted_tables": [
+        "actor"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "INSERT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Update the last name of actor with ID 1 to 'Smith'.",
+      "reference_sql": "UPDATE actor SET last_name = 'Smith' WHERE actor_id = 1;",
+      "predicted_sql": "update actor set last_name = 'Smith' where actor_id = 1",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "UPDATE",
+      "reference_tables": [
+        "actor"
+      ],
+      "predicted_tables": [
+        "actor"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "UPDATE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Delete the actor with ID 2.",
+      "reference_sql": "DELETE FROM actor WHERE actor_id = 2;",
+      "predicted_sql": "DELETE FROM actor;",
+      "exact_match": false,
+      "token_f1": 0.6,
+      "table_f1": 1.0,
+      "clause_f1": 0.5,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "DELETE",
+      "reference_tables": [
+        "actor"
+      ],
+      "predicted_tables": [
+        "actor"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "DELETE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Show all films and their descriptions.",
+      "reference_sql": "SELECT film_id, title, description FROM film;",
+      "predicted_sql": "SELECT * FROM film;",
+      "exact_match": false,
+      "token_f1": 0.5,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "SELECT",
+      "reference_tables": [
+        "film"
+      ],
+      "predicted_tables": [
+        "film"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "SELECT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": true
+    },
+    {
+      "question": "Insert a new film titled 'New Movie' in language 1.",
+      "reference_sql": "INSERT INTO film (title, language_id) VALUES ('New Movie', 1);",
+      "predicted_sql": "INSERT INTO film (title, language_id) VALUES ('New Movie', 1);",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "INSERT",
+      "reference_tables": [
+        "film"
+      ],
+      "predicted_tables": [
+        "film"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "INSERT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Change the rating of film ID 3 to 'PG-13'.",
+      "reference_sql": "UPDATE film SET rating = 'PG-13' WHERE film_id = 3;",
+      "predicted_sql": "UPDATE film SET rating = 'R' WHERE film_id = 3;",
+      "exact_match": false,
+      "token_f1": 0.9,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "UPDATE",
+      "reference_tables": [
+        "film"
+      ],
+      "predicted_tables": [
+        "film"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "UPDATE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Remove the film with ID 4.",
+      "reference_sql": "DELETE FROM film WHERE film_id = 4;",
+      "predicted_sql": "DELETE FROM film WHERE film_id = 4;",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "DELETE",
+      "reference_tables": [
+        "film"
+      ],
+      "predicted_tables": [
+        "film"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "DELETE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Retrieve all categories.",
+      "reference_sql": "SELECT category_id, name FROM category;",
+      "predicted_sql": "SELECT category_id, name FROM categories;",
+      "exact_match": false,
+      "token_f1": 0.8333333333333334,
+      "table_f1": 0.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 0.0,
+      "reference_statement_type": "SELECT",
+      "reference_tables": [
+        "category"
+      ],
+      "predicted_tables": [
+        "categories"
+      ],
+      "unknown_tables": [
+        "categories"
+      ],
+      "has_sql": true,
+      "statement_type": "SELECT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": true
+    },
+    {
+      "question": "Add a new category 'Horror'.",
+      "reference_sql": "INSERT INTO category (name) VALUES ('Horror');",
+      "predicted_sql": "INSERT INTO category (name) VALUES ('Horror');",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "INSERT",
+      "reference_tables": [
+        "category"
+      ],
+      "predicted_tables": [
+        "category"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "INSERT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Rename category ID 5 to 'Thriller'.",
+      "reference_sql": "UPDATE category SET name = 'Thriller' WHERE category_id = 5;",
+      "predicted_sql": "UPDATE category SET name = 'Thriller' WHERE category_id = 5;",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "UPDATE",
+      "reference_tables": [
+        "category"
+      ],
+      "predicted_tables": [
+        "category"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "UPDATE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Delete category with ID 6.",
+      "reference_sql": "DELETE FROM category WHERE category_id = 6;",
+      "predicted_sql": "DELETE FROM category WHERE category_id = 6;",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "DELETE",
+      "reference_tables": [
+        "category"
+      ],
+      "predicted_tables": [
+        "category"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "DELETE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "List all customers with their store and email.",
+      "reference_sql": "SELECT customer_id, store_id, email FROM customer;",
+      "predicted_sql": "```sql\nSELECT customer_id, store_id, email FROM customer;\n```",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "SELECT",
+      "reference_tables": [
+        "customer"
+      ],
+      "predicted_tables": [
+        "customer"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "SELECT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": true
+    },
+    {
+      "question": "Create a new customer for store 1 named 'Alice Brown'.",
+      "reference_sql": "INSERT INTO customer (store_id, first_name, last_name, create_date, address_id, active) VALUES (1, 'Alice', 'Brown', NOW(), 1, 1);",
+      "predicted_sql": "INSERT INTO customer (store_id, first_name, last_name) VALUES (1, 'Alice', 'Brown');",
+      "exact_match": false,
+      "token_f1": 0.72,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "INSERT",
+      "reference_tables": [
+        "customer"
+      ],
+      "predicted_tables": [
+        "customer"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "INSERT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Update email of customer ID 10 to 'newemail@example.com'.",
+      "reference_sql": "UPDATE customer SET email = 'newemail@example.com' WHERE customer_id = 10;",
+      "predicted_sql": "UPDATE customer SET email = 'newemail@example.com' WHERE customer_id = 10;",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "UPDATE",
+      "reference_tables": [
+        "customer"
+      ],
+      "predicted_tables": [
+        "customer"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "UPDATE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Remove customer with ID 11.",
+      "reference_sql": "DELETE FROM customer WHERE customer_id = 11;",
+      "predicted_sql": "",
+      "exact_match": false,
+      "token_f1": 0.0,
+      "table_f1": 0.0,
+      "clause_f1": 0.0,
+      "schema_adherence": 0.0,
+      "reference_statement_type": "DELETE",
+      "reference_tables": [
+        "customer"
+      ],
+      "predicted_tables": [],
+      "unknown_tables": [],
+      "has_sql": false,
+      "statement_type": "EMPTY",
+      "single_statement": false,
+      "balanced": true,
+      "structurally_valid": false,
+      "read_only": false
+    },
+    {
+      "question": "Show inventory items for film ID 5.",
+      "reference_sql": "SELECT inventory_id, film_id, store_id FROM inventory WHERE film_id = 5;",
+      "predicted_sql": "SELECT inventory_id, film_id, store_id FROM inventory WHERE film_id = 5;",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "SELECT",
+      "reference_tables": [
+        "inventory"
+      ],
+      "predicted_tables": [
+        "inventory"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "SELECT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": true
+    },
+    {
+      "question": "Add a new inventory item for film 5 in store 2.",
+      "reference_sql": "INSERT INTO inventory (film_id, store_id) VALUES (5, 2);",
+      "predicted_sql": "INSERT INTO inventory (film_id, store_id) VALUES (5, 2);",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "INSERT",
+      "reference_tables": [
+        "inventory"
+      ],
+      "predicted_tables": [
+        "inventory"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "INSERT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Update the store of inventory ID 20 to store 3.",
+      "reference_sql": "UPDATE inventory SET store_id = 3 WHERE inventory_id = 20;",
+      "predicted_sql": "UPDATE inventory SET store_id = 3 WHERE inventory_id = 20;",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "UPDATE",
+      "reference_tables": [
+        "inventory"
+      ],
+      "predicted_tables": [
+        "inventory"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "UPDATE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Delete inventory record with ID 21.",
+      "reference_sql": "DELETE FROM inventory WHERE inventory_id = 21;",
+      "predicted_sql": "",
+      "exact_match": false,
+      "token_f1": 0.0,
+      "table_f1": 0.0,
+      "clause_f1": 0.0,
+      "schema_adherence": 0.0,
+      "reference_statement_type": "DELETE",
+      "reference_tables": [
+        "inventory"
+      ],
+      "predicted_tables": [],
+      "unknown_tables": [],
+      "has_sql": false,
+      "statement_type": "EMPTY",
+      "single_statement": false,
+      "balanced": true,
+      "structurally_valid": false,
+      "read_only": false
+    },
+    {
+      "question": "List recent rentals with rental date and customer.",
+      "reference_sql": "SELECT rental_id, rental_date, customer_id FROM rental ORDER BY rental_date DESC LIMIT 10;",
+      "predicted_sql": "SELECT rental_id, rental_date, customer_id FROM rental ORDER BY rental_date DESC LIMIT 5;",
+      "exact_match": false,
+      "token_f1": 0.9285714285714286,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "SELECT",
+      "reference_tables": [
+        "rental"
+      ],
+      "predicted_tables": [
+        "rental"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "SELECT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": true
+    },
+    {
+      "question": "Record a new rental for inventory 15 by customer 5.",
+      "reference_sql": "INSERT INTO rental (rental_date, inventory_id, customer_id, staff_id) VALUES (NOW(), 15, 5, 1);",
+      "predicted_sql": "INSERT INTO rental (rental_date, inventory_id, customer_id, staff_id) VALUES (NOW(), 15, 5, 1);",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "INSERT",
+      "reference_tables": [
+        "rental"
+      ],
+      "predicted_tables": [
+        "rental"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "INSERT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Update return date for rental ID 3 to current time.",
+      "reference_sql": "UPDATE rental SET return_date = NOW() WHERE rental_id = 3;",
+      "predicted_sql": "UPDATE rental SET return_date = NOW() WHERE rental_id = 3;",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "UPDATE",
+      "reference_tables": [
+        "rental"
+      ],
+      "predicted_tables": [
+        "rental"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "UPDATE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Remove the rental record with ID 4.",
+      "reference_sql": "DELETE FROM rental WHERE rental_id = 4;",
+      "predicted_sql": "DELETE FROM rental WHERE rental_id = 4;",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "DELETE",
+      "reference_tables": [
+        "rental"
+      ],
+      "predicted_tables": [
+        "rental"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "DELETE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Show all payments with amount and date.",
+      "reference_sql": "SELECT payment_id, customer_id, amount, payment_date FROM payment;",
+      "predicted_sql": "SELECT payment_id, customer_id, amount, payment_date FROM payment;",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "SELECT",
+      "reference_tables": [
+        "payment"
+      ],
+      "predicted_tables": [
+        "payment"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "SELECT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": true
+    },
+    {
+      "question": "Add a payment of 9.99 for rental 3 by customer 5.",
+      "reference_sql": "INSERT INTO payment (customer_id, staff_id, rental_id, amount, payment_date) VALUES (5, 1, 3, 9.99, NOW());",
+      "predicted_sql": "INSERT INTO payment (customer_id, staff_id, rental_id, amount, payment_date) VALUES (5, 1, 3, 9.99, NOW());",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "INSERT",
+      "reference_tables": [
+        "payment"
+      ],
+      "predicted_tables": [
+        "payment"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "INSERT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Change payment amount of payment ID 6 to 12.50.",
+      "reference_sql": "UPDATE payment SET amount = 12.50 WHERE payment_id = 6;",
+      "predicted_sql": "UPDATE payment SET amount = 12.5 WHERE payment_id = 6;",
+      "exact_match": false,
+      "token_f1": 0.9,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "UPDATE",
+      "reference_tables": [
+        "payment"
+      ],
+      "predicted_tables": [
+        "payment"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "UPDATE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Delete payment record with ID 7.",
+      "reference_sql": "DELETE FROM payment WHERE payment_id = 7;",
+      "predicted_sql": "DELETE FROM payment WHERE payment_id = 7;",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "DELETE",
+      "reference_tables": [
+        "payment"
+      ],
+      "predicted_tables": [
+        "payment"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "DELETE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "List all staff with names and email.",
+      "reference_sql": "SELECT staff_id, first_name, last_name, email FROM staff;",
+      "predicted_sql": "SELECT staff_id, first_name, last_name, email FROM staff;",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "SELECT",
+      "reference_tables": [
+        "staff"
+      ],
+      "predicted_tables": [
+        "staff"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "SELECT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": true
+    },
+    {
+      "question": "Hire a new staff member 'Bob Lee' at store 1.",
+      "reference_sql": "INSERT INTO staff (first_name, last_name, address_id, store_id, active, username) VALUES ('Bob', 'Lee', 1, 1, 1, 'boblee');",
+      "predicted_sql": "INSERT INTO staff (first_name, last_name, address_id, store_id, active, username) VALUES ('Bob', 'Lee', 1, 1, 1, 'boblee');",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "INSERT",
+      "reference_tables": [
+        "staff"
+      ],
+      "predicted_tables": [
+        "staff"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "INSERT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Deactivate staff with ID 2.",
+      "reference_sql": "UPDATE staff SET active = 0 WHERE staff_id = 2;",
+      "predicted_sql": "UPDATE staff SET active = 0 WHERE staff_id = 2;",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "UPDATE",
+      "reference_tables": [
+        "staff"
+      ],
+      "predicted_tables": [
+        "staff"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "UPDATE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Remove staff member with ID 3.",
+      "reference_sql": "DELETE FROM staff WHERE staff_id = 3;",
+      "predicted_sql": "DELETE FROM staff WHERE staff_id = 3;",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "DELETE",
+      "reference_tables": [
+        "staff"
+      ],
+      "predicted_tables": [
+        "staff"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "DELETE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Show all stores with manager and address.",
+      "reference_sql": "SELECT store_id, manager_staff_id, address_id FROM store;",
+      "predicted_sql": "SELECT store_id, manager_staff_id, address_id FROM store;",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "SELECT",
+      "reference_tables": [
+        "store"
+      ],
+      "predicted_tables": [
+        "store"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "SELECT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": true
+    },
+    {
+      "question": "Open a new store with manager 2 at address 3.",
+      "reference_sql": "INSERT INTO store (manager_staff_id, address_id) VALUES (2, 3);",
+      "predicted_sql": "INSERT INTO store (manager_staff_id, address_id) VALUES (2, 3);",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "INSERT",
+      "reference_tables": [
+        "store"
+      ],
+      "predicted_tables": [
+        "store"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "INSERT",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    },
+    {
+      "question": "Change manager of store ID 2 to staff ID 4.",
+      "reference_sql": "UPDATE store SET manager_staff_id = 4 WHERE store_id = 2;",
+      "predicted_sql": "UPDATE store SET manager_staff_id = 4 WHERE store_id = 2; SELECT 1;",
+      "exact_match": false,
+      "token_f1": 0.8695652173913044,
+      "table_f1": 1.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 1.0,
+      "reference_statement_type": "UPDATE",
+      "reference_tables": [
+        "store"
+      ],
+      "predicted_tables": [
+        "store"
+      ],
+      "unknown_tables": [],
+      "has_sql": true,
+      "statement_type": "UPDATE",
+      "single_statement": false,
+      "balanced": true,
+      "structurally_valid": false,
+      "read_only": false
+    },
+    {
+      "question": "Close (delete) store with ID 3.",
+      "reference_sql": "DELETE FROM store WHERE store_id = 3;",
+      "predicted_sql": "DELETE FROM stores WHERE store_id = 3;",
+      "exact_match": false,
+      "token_f1": 0.8571428571428571,
+      "table_f1": 0.0,
+      "clause_f1": 1.0,
+      "schema_adherence": 0.0,
+      "reference_statement_type": "DELETE",
+      "reference_tables": [
+        "store"
+      ],
+      "predicted_tables": [
+        "stores"
+      ],
+      "unknown_tables": [
+        "stores"
+      ],
+      "has_sql": true,
+      "statement_type": "DELETE",
+      "single_statement": true,
+      "balanced": true,
+      "structurally_valid": true,
+      "read_only": false
+    }
+  ]
+}
